@@ -1,0 +1,686 @@
+ChatGPT
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Invite team members
+global inflation post covid
+
+
+
+
+
+---
+
+**Prompt:**
+
+> I have uploaded a CSV dataset. The goal of this project is to build a machine learning model to predict inflation.
+>
+> Please structure the entire analysis as a professional data science workflow divided into the following six sections:
+>
+> ---
+>
+> ### 1. Installation & Setup
+>
+> * Import all required Python libraries.
+> * Set up the environment and briefly explain the purpose of each library.
+>
+> ---
+>
+> ### 2. Data Preparation
+>
+> * Load the CSV file.
+> * Display dataset shape, column names, data types, and summary information.
+> * Provide an introduction to the dataset describing each column in detail.
+> * Include a link to the original dataset source on Kaggle (if available or inferred from metadata).
+> * Identify the target variable (inflation) and feature variables.
+> * Check for missing values, duplicates, and data quality issues.
+>
+> ---
+>
+> ### 3. Exploratory Data Analysis (EDA) & Preprocessing
+>
+> * Perform a comprehensive EDA with visualizations and interpretations.
+> * Include:
+>
+>   * Data distributions
+>   * Outlier detection and analysis
+>   * Correlation analysis and relationships between variables
+> * Handle missing values, outliers, and categorical encoding if necessary.
+> * Apply feature scaling or transformations where appropriate.
+> * Clearly explain all preprocessing steps and reasoning.
+>
+> ---
+>
+> ### 4. Modeling Analysis
+>
+> * Build and compare the following regression models:
+>
+>   * Linear Regression
+>   * Polynomial Regression
+>   * Ridge Regression
+> * Evaluate both single-variable and multi-variable approaches.
+> * Clearly explain model assumptions and training process.
+> * Provide implementation code for each model.
+>
+> ---
+>
+> ### 5. Evaluation
+>
+> * Evaluate all models using appropriate regression metrics:
+>
+>   * RMSE (Root Mean Squared Error)
+>   * MAE (Mean Absolute Error)
+>   * R² Score
+> * Compare model performance and determine the best-performing model.
+> * Provide interpretation of results and insights.
+>
+> ---
+>
+> ### 6. Hyperparameter Tuning & Final Prediction
+>
+> * Perform Grid Search Cross-Validation for the Ridge Regression model.
+> * Clearly report:
+>
+>   * Best alpha (regularization parameter)
+>   * Grid search process and results
+>   * Impact of hyperparameter tuning on performance
+> * Use the best model to make final inflation predictions.
+> * Present and interpret final results clearly.
+> *inflation_rate is target value 
+> ---
+>
+> ### Output Requirements:
+>
+> * Provide full Python code (Jupyter Notebook format).
+> * Include visualizations with proper interpretation.
+> * Explain each step clearly and professionally.
+> * Ensure the workflow follows a standard end-to-end data science pipeline.
+
+---
+
+
+
+요청하신 흐름에 맞춰 CSV 구조를 먼저 확인한 뒤, 바로 실행 가능한 Jupyter Notebook 형태의 전체 분석 코드를 만들어드리겠습니다. 데이터 컬럼과 품질을 실제 파일 기준으로 반영하겠습니다.
+
+파일을 확인해보니 100,000행, 11개 컬럼이며 inflation_rate가 타깃 변수입니다. 기간은 2020-01부터 2024-12까지, 20개 국가 코드가 포함되어 있습니다.
+
+Thought for 1m 53s
+완료했습니다. 업로드하신 CSV 파일 기준으로 inflation_rate를 타깃 변수로 설정하고, 요청하신 6개 섹션 구조에 맞춘 Jupyter Notebook 전체 분석 코드를 작성했습니다.
+
+다운로드: inflation_prediction_workflow.ipynb
+
+노트북에는 다음 내용이 포함되어 있습니다.
+
+Installation & Setup
+
+Data Preparation
+
+EDA & Preprocessing
+
+Modeling Analysis
+
+Linear Regression
+
+Polynomial Regression
+
+Ridge Regression
+
+Single-variable / Multi-variable 비교
+
+Evaluation
+
+RMSE
+
+MAE
+
+R² Score
+
+Hyperparameter Tuning & Final Prediction
+
+Ridge Regression GridSearchCV
+
+Best alpha 확인
+
+최종 예측값 CSV 저장 코드 포함
+
+업로드된 파일은 100,000행, 11개 컬럼이며, 기간은 2020-01부터 2024-12까지입니다. Kaggle 원본 데이터셋은 파일명과 컬럼 구조상 **Global Inflation Dynamics Post-COVID (2020–2024)**로 보이며, 노트북 안에도 해당 출처 링크를 포함했습니다. 
+
+
+
+
+
+
+> Please update the previous data analysis workflow with the following revisions:
+>
+> * Remove the **distribution analysis** section from the EDA, as it is not relevant for this dataset.
+> * In the preprocessing step, treat **"year" as a categorical feature**, not a numerical variable, and adjust encoding accordingly.
+> * The current model performance is not satisfactory, as the **test R² score is below 0.5**.
+>   Please provide a detailed explanation and practical strategies to improve the model performance.
+>   Specifically include:
+>
+>   * Feature engineering techniques
+>   * Alternative modeling approaches
+>   * Hyperparameter tuning improvements
+>   * Data transformation methods
+>   * Possible reasons for low test performance
+>
+> Focus only on applying these corrections and improvements to the existing workflow.
+
+기존 노트북을 수정해서 새 버전으로 저장하겠습니다. 핵심 변경은 EDA에서 분포 분석 제거, year 범주형 처리, 그리고 낮은 R² 개선 전략과 적용 코드 보강입니다.
+
+수정 완료했습니다. 기존 워크플로우를 기반으로 요청하신 사항만 반영한 새 Jupyter Notebook 파일을 만들었습니다.
+
+다운로드: inflation_prediction_workflow_updated.ipynb
+
+반영한 핵심 수정사항은 다음과 같습니다.
+
+EDA에서 distribution analysis 제거
+
+분포 분석 대신 시간 추세, 국가별 차이, 이상치, 상관관계 분석 중심으로 재구성했습니다.
+
+year를 범주형 변수로 처리
+
+year를 숫자형 변수에서 제외하고,
+
+country, year를 함께 OneHotEncoder로 인코딩하도록 수정했습니다.
+
+낮은 Test R² 개선 전략 추가
+
+Feature engineering
+
+Alternative modeling approaches
+
+Hyperparameter tuning improvements
+
+Data transformation methods
+
+Possible reasons for low test performance
+항목을 상세히 설명했습니다.
+
+성능 개선용 코드 추가
+
+Inflation lag features
+
+Rolling mean features
+
+Interaction features
+
+Month cyclical encoding
+
+Random Forest, Gradient Boosting, HistGradientBoosting 모델 추가
+
+TimeSeriesSplit 기반 Ridge 및 HistGradientBoosting 튜닝 코드 추가
+
+최종 예측 저장 코드 포함
+
+final_inflation_predictions_updated.csv로 결과를 저장하도록 구성했습니다.
+
+
+이거 주피터에서 돌리면 오래걸려?
+
+네, 조금 오래 걸릴 수 있습니다. 특히 업데이트된 노트북은 단순 선형회귀만 돌리는 것이 아니라 성능 개선을 위해 여러 모델과 튜닝을 추가했기 때문입니다.
+
+예상 체감 시간은 보통 다음과 같습니다.
+
+구간	예상 소요
+데이터 로딩 / 기본 확인	매우 빠름
+EDA 시각화	빠름
+기본 회귀모델 3개	빠름
+Feature engineering	보통
+Random Forest / Gradient Boosting	보통~느림
+GridSearchCV + TimeSeriesSplit	가장 오래 걸림
+데이터가 100,000행이라서 일반 노트북 기준으로는 특히 아래 부분이 오래 걸릴 가능성이 큽니다.
+
+GridSearchCV(...)
+그리고 다음 모델들도 시간이 걸릴 수 있습니다.
+
+RandomForestRegressor(...)
+GradientBoostingRegressor(...)
+HistGradientBoostingRegressor(...)
+빠르게 실행하고 싶으면 처음에는 이렇게 줄여서 테스트하는 것을 추천합니다.
+
+# Random Forest를 빠르게 테스트
+RandomForestRegressor(
+    n_estimators=50,
+    max_depth=10,
+    random_state=42,
+    n_jobs=-1
+)
+Grid Search도 처음에는 후보를 줄이세요.
+
+param_grid = {
+    "model__alpha": [0.01, 0.1, 1, 10]
+}
+HistGradientBoosting 튜닝도 처음에는 이렇게 간단히 시작하면 됩니다.
+
+param_grid_hgb = {
+    "model__max_iter": [100],
+    "model__learning_rate": [0.05, 0.1],
+    "model__max_leaf_nodes": [31]
+}
+정리하면, 처음부터 전체 노트북을 Run All 하면 꽤 오래 걸릴 수 있고, 먼저 기본 모델까지 실행한 뒤 튜닝 구간은 파라미터를 줄여서 실행하는 것이 좋습니다.
+
+
+Thought for a couple of seconds
+이번 에러는 best_model이라는 이름의 모델 변수가 노트북에 없기 때문에 발생한 것입니다.
+
+즉, 이 줄이 문제입니다.
+
+korea_2025_monthly["predicted_inflation_rate"] = best_model.predict(X_korea_2025_monthly)
+가장 쉬운 해결 방법은 노트북에서 이미 학습된 모델 이름을 확인해서 그 이름으로 바꾸는 것입니다.
+
+먼저 아래 코드를 실행해서 현재 노트북에 저장된 모델 관련 변수명을 확인하세요.
+
+# Check available model-related variables
+[name for name in globals().keys() if "model" in name.lower() or "grid" in name.lower()]
+아마 이런 이름들이 나올 가능성이 있습니다.
+
+['linear_model', 'ridge_model', 'poly_model', 'grid_search', 'grid_search_hgb', 'best_ridge_model', 'best_hgb_model']
+그중에서 최종 모델로 사용하고 싶은 것을 선택하면 됩니다.
+
+해결 방법 1: GridSearchCV로 튜닝한 Ridge 모델 사용
+노트북에서 Ridge Grid Search를 실행했다면 아래 코드를 먼저 실행하세요.
+
+best_model = grid_search.best_estimator_
+그다음 예측 코드를 다시 실행합니다.
+
+korea_2025_monthly["predicted_inflation_rate"] = best_model.predict(X_korea_2025_monthly)
+
+korea_2025_monthly[["date", "country", "predicted_inflation_rate"]]
+해결 방법 2: HistGradientBoosting 튜닝 모델 사용
+만약 grid_search_hgb가 있다면 이 모델을 쓰는 것이 더 좋을 수 있습니다.
+
+best_model = grid_search_hgb.best_estimator_
+그다음:
+
+korea_2025_monthly["predicted_inflation_rate"] = best_model.predict(X_korea_2025_monthly)
+
+korea_2025_monthly[["date", "country", "predicted_inflation_rate"]]
+가장 안전한 코드
+아래 코드를 예측 코드 바로 위에 넣으세요.
+
+# Choose the best available trained model
+
+if "grid_search_hgb" in globals():
+    best_model = grid_search_hgb.best_estimator_
+    print("Using best HistGradientBoosting model.")
+
+elif "grid_search" in globals():
+    best_model = grid_search.best_estimator_
+    print("Using best Ridge Regression model.")
+
+elif "ridge_model" in globals():
+    best_model = ridge_model
+    print("Using Ridge Regression model.")
+
+else:
+    raise NameError("No trained model was found. Please run the modeling and tuning sections first.")
+그리고 이어서 기존 예측 코드를 실행하면 됩니다.
+
+korea_2025_monthly["predicted_inflation_rate"] = best_model.predict(X_korea_2025_monthly)
+
+korea_2025_monthly[["date", "country", "predicted_inflation_rate"]]
+연평균은 이렇게 계산합니다.
+
+annual_prediction_2025_korea = korea_2025_monthly["predicted_inflation_rate"].mean()
+
+print("Predicted average inflation rate for South Korea in 2025:")
+print(round(annual_prediction_2025_korea, 2), "%")
+정리하면, 현재 문제는 모델 학습이 안 된 것이 아니라, 예측 코드에서 부른 모델 이름 best_model이 정의되지 않은 것입니다. 위의 “가장 안전한 코드”를 예측 코드 위에 넣으면 해결됩니다.
+
+
+25년 실제 한국데이터를 구해서 코드를 알려줘
+
+실제 2025년 한국 입력값을 만들려면 원본 CSV의 단위와 컬럼 구조를 먼저 맞춰야 합니다. 동시에 2025년 실제 지표는 항목별 출처와 빈도가 달라서, 월별로 가능한 값과 연간/분기 값을 구분해서 코드로 넣겠습니다.
+
+중요한 점 하나가 있습니다. 이 CSV는 실제 한국 거시데이터와 단위가 완전히 같지 않습니다. 예를 들어 실제 원/달러 환율은 1,300원대인데, 원본 CSV의 exchange_rate_usd는 한국 평균이 약 21 수준입니다. 그래서 실제 데이터를 그대로 넣기보다 “원본 데이터 스케일에 맞춰 보정”하는 코드가 필요합니다.
+
+Thought for 1m 9s
+가능합니다. 다만 실제 2025년 한국 데이터를 그대로 넣으면 안 되고, 원본 CSV의 단위와 맞춰야 합니다. 원본 CSV는 실제 경제통계처럼 보이지만 일부 컬럼의 스케일이 실제와 다릅니다. 예를 들어 실제 원/달러 환율은 1,300원대인데, 원본 CSV의 한국 exchange_rate_usd는 약 21 수준입니다. 그래서 아래 코드는 다음 순서로 처리합니다.
+
+FRED / NY Fed에서 2025년 실제 한국 및 글로벌 지표를 가져옴
+
+원본 CSV의 한국 2024년 평균값을 기준으로 스케일 보정
+
+2025년 한국 월별 입력 데이터를 생성
+
+학습된 모델로 2025년 한국 inflation_rate 예측
+
+사용 데이터 출처는 FRED의 한국 실업률, 콜금리, 환율, M2, GDP, WTI 유가 시계열과 NY Fed의 Global Supply Chain Pressure Index입니다. FRED의 한국 실업률은 월별·계절조정·퍼센트 자료이고, 콜금리도 월별 퍼센트 자료입니다. 
+ FRED는 한국 M2와 원/달러 월별 환율도 제공하며, 한국 실질 GDP는 분기 자료로 제공합니다. 
+ NY Fed의 GSCPI는 글로벌 공급망 압력을 측정하는 월별 지표이며, 다운로드용 엑셀 파일을 제공합니다. 
+
+아래 코드를 모델 학습이 끝난 뒤, 예측 단계 바로 위에 추가하세요.
+
+# ============================================================
+# Predict South Korea's 2025 Inflation Rate Using Actual 2025 Data
+# ============================================================
+
+import pandas as pd
+import numpy as np
+
+# ------------------------------------------------------------
+# 1. Load original dataset to calculate model-compatible scaling
+# ------------------------------------------------------------
+
+df_original = pd.read_csv("global_inflation_post_covid.csv")
+df_original["date"] = pd.to_datetime(df_original["date"])
+df_original["year"] = df_original["date"].dt.year.astype(str)
+df_original["month"] = df_original["date"].dt.month
+
+kor_original = df_original[df_original["country"] == "KOR"].copy()
+kor_2024_original = kor_original[kor_original["year"] == "2024"].copy()
+
+# 2024 average values in the original training dataset
+# These are used as anchors to convert actual 2025 data into the same scale as the training data.
+original_2024_anchor = {
+    "money_supply_m2": kor_2024_original["money_supply_m2"].mean(),
+    "exchange_rate_usd": kor_2024_original["exchange_rate_usd"].mean(),
+    "food_price_index": kor_2024_original["food_price_index"].mean(),
+    "supply_chain_index": kor_2024_original["supply_chain_index"].mean()
+}
+
+print("Original 2024 KOR scaling anchors:")
+print(original_2024_anchor)
+
+
+# ------------------------------------------------------------
+# 2. Helper function to download FRED data
+# ------------------------------------------------------------
+
+def read_fred(series_id, value_name):
+    """
+    Download a FRED time series without an API key.
+    """
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    temp = pd.read_csv(url)
+    temp.columns = ["date", value_name]
+    temp["date"] = pd.to_datetime(temp["date"])
+    temp[value_name] = pd.to_numeric(temp[value_name], errors="coerce")
+    return temp.dropna()
+
+
+# ------------------------------------------------------------
+# 3. Download actual macroeconomic data
+# ------------------------------------------------------------
+
+# Interest rate: Korea call money / interbank rate, monthly, percent
+interest = read_fred("IRSTCI01KRM156N", "interest_rate")
+
+# Oil price: WTI crude oil price, monthly
+oil = read_fred("MCOILWTICO", "oil_price")
+
+# Unemployment rate: Korea unemployment rate, monthly, percent
+unemployment = read_fred("LRUNTTTTKRM156S", "unemployment_rate")
+
+# M2: Korea money supply M2
+m2 = read_fred("QKRN628BIS", "money_supply_m2_actual")
+
+# Exchange rate: Korean won per U.S. dollar, monthly
+exchange = read_fred("EXKOUS", "exchange_rate_actual")
+
+# Real GDP: Korea real GDP, quarterly
+gdp = read_fred("NGDPRSAXDCKRQ", "real_gdp")
+
+# Food price index
+# FRED monthly food CPI data for Korea is available only up to part of 2025.
+# If later months are missing, we will forward-fill.
+food = read_fred("KORCP010000IXNBM", "food_price_index_actual")
+
+
+# ------------------------------------------------------------
+# 4. Download Global Supply Chain Pressure Index from NY Fed
+# ------------------------------------------------------------
+
+gscpi_url = "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx"
+
+gscpi_raw = pd.read_excel(gscpi_url)
+
+# Clean GSCPI file flexibly because column names may differ slightly
+gscpi_raw.columns = [str(c).strip() for c in gscpi_raw.columns]
+
+# Try to identify date and GSCPI columns automatically
+date_col = [c for c in gscpi_raw.columns if "date" in c.lower()][0]
+gscpi_col = [c for c in gscpi_raw.columns if "gscpi" in c.lower()][0]
+
+gscpi = gscpi_raw[[date_col, gscpi_col]].copy()
+gscpi.columns = ["date", "supply_chain_index_actual"]
+gscpi["date"] = pd.to_datetime(gscpi["date"])
+gscpi["supply_chain_index_actual"] = pd.to_numeric(
+    gscpi["supply_chain_index_actual"], errors="coerce"
+)
+gscpi = gscpi.dropna()
+
+
+# ------------------------------------------------------------
+# 5. Convert quarterly GDP to monthly GDP growth
+# ------------------------------------------------------------
+
+gdp = gdp.sort_values("date")
+gdp["gdp_growth"] = gdp["real_gdp"].pct_change(4) * 100
+
+# Convert quarterly dates to monthly frequency by forward filling
+monthly_dates = pd.DataFrame({
+    "date": pd.date_range("2024-01-01", "2025-12-01", freq="MS")
+})
+
+gdp_monthly = monthly_dates.merge(
+    gdp[["date", "gdp_growth"]],
+    on="date",
+    how="left"
+)
+
+gdp_monthly["gdp_growth"] = gdp_monthly["gdp_growth"].ffill().bfill()
+
+
+# ------------------------------------------------------------
+# 6. Create 2025 monthly base frame
+# ------------------------------------------------------------
+
+korea_2025 = pd.DataFrame({
+    "date": pd.date_range("2025-01-01", "2025-12-01", freq="MS")
+})
+
+# Merge actual indicators
+korea_2025 = korea_2025.merge(interest, on="date", how="left")
+korea_2025 = korea_2025.merge(oil, on="date", how="left")
+korea_2025 = korea_2025.merge(unemployment, on="date", how="left")
+korea_2025 = korea_2025.merge(m2, on="date", how="left")
+korea_2025 = korea_2025.merge(exchange, on="date", how="left")
+korea_2025 = korea_2025.merge(food, on="date", how="left")
+korea_2025 = korea_2025.merge(gscpi, on="date", how="left")
+korea_2025 = korea_2025.merge(gdp_monthly, on="date", how="left")
+
+# Fill missing monthly values if some sources do not yet provide all months
+korea_2025 = korea_2025.sort_values("date")
+korea_2025 = korea_2025.ffill().bfill()
+
+
+# ------------------------------------------------------------
+# 7. Scale actual 2025 values to match the original training dataset
+# ------------------------------------------------------------
+
+# Actual 2024 anchors from downloaded data
+actual_2024 = pd.DataFrame({
+    "date": pd.date_range("2024-01-01", "2024-12-01", freq="MS")
+})
+
+actual_2024 = actual_2024.merge(m2, on="date", how="left")
+actual_2024 = actual_2024.merge(exchange, on="date", how="left")
+actual_2024 = actual_2024.merge(food, on="date", how="left")
+actual_2024 = actual_2024.merge(gscpi, on="date", how="left")
+actual_2024 = actual_2024.ffill().bfill()
+
+actual_2024_anchor = {
+    "money_supply_m2_actual": actual_2024["money_supply_m2_actual"].mean(),
+    "exchange_rate_actual": actual_2024["exchange_rate_actual"].mean(),
+    "food_price_index_actual": actual_2024["food_price_index_actual"].mean(),
+    "supply_chain_index_actual": actual_2024["supply_chain_index_actual"].mean()
+}
+
+# Convert actual values into original dataset scale using relative movement from 2024
+korea_2025["money_supply_m2"] = (
+    korea_2025["money_supply_m2_actual"]
+    / actual_2024_anchor["money_supply_m2_actual"]
+    * original_2024_anchor["money_supply_m2"]
+)
+
+korea_2025["exchange_rate_usd"] = (
+    korea_2025["exchange_rate_actual"]
+    / actual_2024_anchor["exchange_rate_actual"]
+    * original_2024_anchor["exchange_rate_usd"]
+)
+
+korea_2025["food_price_index"] = (
+    korea_2025["food_price_index_actual"]
+    / actual_2024_anchor["food_price_index_actual"]
+    * original_2024_anchor["food_price_index"]
+)
+
+# GSCPI can be negative, so ratio scaling is not appropriate.
+# We use difference-based scaling instead.
+korea_2025["supply_chain_index"] = (
+    original_2024_anchor["supply_chain_index"]
+    + (
+        korea_2025["supply_chain_index_actual"]
+        - actual_2024_anchor["supply_chain_index_actual"]
+    )
+)
+
+# Country and date features
+korea_2025["country"] = "KOR"
+korea_2025["year"] = korea_2025["date"].dt.year.astype(str)
+korea_2025["month"] = korea_2025["date"].dt.month
+
+# Month cyclical encoding
+korea_2025["month_sin"] = np.sin(2 * np.pi * korea_2025["month"] / 12)
+korea_2025["month_cos"] = np.cos(2 * np.pi * korea_2025["month"] / 12)
+
+
+# ------------------------------------------------------------
+# 8. Select same features used in model training
+# ------------------------------------------------------------
+
+feature_cols = [
+    "country",
+    "year",
+    "month",
+    "interest_rate",
+    "oil_price",
+    "gdp_growth",
+    "unemployment_rate",
+    "money_supply_m2",
+    "exchange_rate_usd",
+    "food_price_index",
+    "supply_chain_index",
+    "month_sin",
+    "month_cos"
+]
+
+X_korea_2025 = korea_2025[feature_cols]
+
+
+# ------------------------------------------------------------
+# 9. Choose trained model
+# ------------------------------------------------------------
+
+if "grid_search_hgb" in globals():
+    best_model = grid_search_hgb.best_estimator_
+    print("Using best HistGradientBoosting model.")
+
+elif "grid_search" in globals():
+    best_model = grid_search.best_estimator_
+    print("Using best Ridge Regression model.")
+
+elif "ridge_model" in globals():
+    best_model = ridge_model
+    print("Using Ridge Regression model.")
+
+else:
+    raise NameError(
+        "No trained model was found. Please run the modeling and tuning sections first."
+    )
+
+
+# ------------------------------------------------------------
+# 10. Predict South Korea's 2025 monthly inflation rate
+# ------------------------------------------------------------
+
+korea_2025["predicted_inflation_rate"] = best_model.predict(X_korea_2025)
+
+prediction_result = korea_2025[
+    [
+        "date",
+        "country",
+        "interest_rate",
+        "oil_price",
+        "gdp_growth",
+        "unemployment_rate",
+        "money_supply_m2",
+        "exchange_rate_usd",
+        "food_price_index",
+        "supply_chain_index",
+        "predicted_inflation_rate"
+    ]
+].copy()
+
+prediction_result
+연평균 예측값은 이어서 이렇게 계산하세요.
+
+# ============================================================
+# Annual Average Prediction for South Korea in 2025
+# ============================================================
+
+annual_prediction_2025_korea = prediction_result["predicted_inflation_rate"].mean()
+
+print("Predicted average inflation rate for South Korea in 2025:")
+print(round(annual_prediction_2025_korea, 2), "%")
+결과를 CSV로 저장하려면 아래 코드를 추가하면 됩니다.
+
+prediction_result.to_csv(
+    "korea_2025_actual_data_inflation_prediction.csv",
+    index=False
+)
+
+print("Saved: korea_2025_actual_data_inflation_prediction.csv")
+보고서에는 이렇게 설명하면 됩니다.
+
+To predict South Korea’s inflation rate in 2025, actual macroeconomic indicators were collected from public economic databases, including FRED and the Federal Reserve Bank of New York. Since the original training dataset uses synthetic or transformed scales for some variables, such as exchange rate and money supply, the 2025 actual values were rescaled using South Korea’s 2024 values in the original dataset as anchors. The rescaled 2025 monthly inputs were then passed into the trained model to generate monthly and annual inflation predictions.
+
+주의할 점은, 이 방식은 **“실제 2025 데이터를 이용한 모델 입력값 생성”**입니다. 하지만 원본 CSV 자체가 실제 통계 단위와 완전히 일치하지 않기 때문에, 결과는 공식 한국 물가상승률 전망치라기보다는 현재 만든 머신러닝 모델의 예측 실험 결과로 해석해야 합니다.
+
+
+위에 시간을 줄이는 파일로 만들어줘
+
+기존 업데이트 노트북을 기반으로, 실행 시간을 줄인 “fast version” 파일을 따로 만들겠습니다. 튜닝 후보 수와 느린 모델 설정을 줄이고, 2025년 한국 실제데이터 예측 코드도 포함하겠습니다.
+
+Thought for 1m 3s
+만들었습니다. 실행 시간을 줄인 빠른 버전 노트북입니다.
+
+다운로드: inflation_prediction_workflow_fast.ipynb
+
+반영한 내용은 다음과 같습니다.
+
+수정 항목	변경 내용
+Random Forest	n_estimators=50, max_depth=10으로 축소
+HistGradientBoosting	max_iter=100 중심으로 축소
+GridSearchCV	후보 파라미터 수 대폭 축소
+Cross-validation	TimeSeriesSplit(n_splits=3)으로 축소
+느린 모델	일반 GradientBoostingRegressor 제거
+최종 모델 변수	best_model = final_model로 자동 지정
+2025년 한국 예측	실제 2025 지표를 가져와 예측하는 optional section 추가
+이 버전은 일반 노트북 기준으로 기존보다 훨씬 빨리 돌 가능성이 높고, 먼저 결과 확인용으로 사용하기 좋습니다.
+
+
